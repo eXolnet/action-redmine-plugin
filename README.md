@@ -46,6 +46,15 @@ jobs:
           #
           # Default: sqlite
           database: mysql
+
+          # Shell commands run from the Redmine folder after the plugin is
+          # linked and before the dependencies are installed, for example to
+          # install other plugins the tested plugin depends on.
+          #
+          # Default: ''
+          before_install: |
+            curl -fsSL -o /tmp/other_plugin.zip https://example.com/other_plugin.zip
+            unzip -q /tmp/other_plugin.zip -d plugins
 ```
 
 ## Security

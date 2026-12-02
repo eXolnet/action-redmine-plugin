@@ -2,6 +2,10 @@ name: 'Redmine plugin'
 description: 'Action to test a Redmine plugin using various versions of Redmine.'
 
 inputs:
+  before_install:
+    description: 'Shell commands run from the Redmine folder after the plugin is linked and before the dependencies are installed (e.g. to install other plugins)'
+    required: false
+    default: ''
   checkout:
     description: 'Checkout the plugin'
     required: false
@@ -110,6 +114,14 @@ runs:
     - name: Link plugin to Redmine
       run: 'ln -sfn ${{ github.workspace }} redmine/plugins/${{ inputs.plugin_name }}'
       shell: bash
+
+    - name: Run before_install commands
+      if: ${{ inputs.before_install != '' }}
+      run: eval "$BEFORE_INSTALL"
+      env:
+        BEFORE_INSTALL: ${{ inputs.before_install }}
+      shell: bash
+      working-directory: redmine
 
     - name: Setup Ruby
       uses: ruby/setup-ruby@v1
